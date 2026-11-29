@@ -18,5 +18,8 @@
     "onAutoForward": "ignore"
   },
   "overrideCommand": false,
-  "init": true
+  "init": true,
+  "containerEnv": {
+    "DIGIFLY_PERSISTENT_WORKSPACE": "/workspaces/Digifly-Application/.digifly-workstation"
+  }
 }

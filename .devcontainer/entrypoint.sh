@@ -14,8 +14,20 @@ cleanup() {
 }
 trap cleanup EXIT
 trap 'exit 0' TERM INT
-printf 'Starting DigiFly Workstation on display %s, HTTP port 6080\n' "$DISPLAY"
-Xvfb "$DISPLAY" -screen 0 1440x900x24 -nolisten tcp &
+if [[ -n ${DIGIFLY_PERSISTENT_WORKSPACE:-} ]]; then
+  for ((i=0; i<60; i++)); do
+    [[ -w $(dirname "$DIGIFLY_PERSISTENT_WORKSPACE") ]] && break
+    sleep 1
+  done
+  /usr/local/bin/digifly-prepare-workspace activate
+fi
+display_size=${DIGIFLY_DISPLAY_SIZE:-1920x1080}
+if [[ ! $display_size =~ ^[1-9][0-9]{2,3}x[1-9][0-9]{2,3}$ ]]; then
+  printf 'Set DIGIFLY_DISPLAY_SIZE to WIDTHxHEIGHT.\n' >&2
+  exit 2
+fi
+printf 'Starting DigiFly Workstation at %s on display %s, HTTP port 6080\n' "$display_size" "$DISPLAY"
+Xvfb "$DISPLAY" -screen 0 "${display_size}x24" -nolisten tcp &
 display_pid=$!
 children+=("$display_pid")
 until xdpyinfo -display "$DISPLAY" >/dev/null 2>&1; do

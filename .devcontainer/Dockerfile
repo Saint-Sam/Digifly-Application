@@ -25,7 +25,8 @@ COPY .devcontainer/site/ /opt/digifly-web/
 RUN mkdir -p /opt/digifly-web/session \
     && cp -aL /usr/share/novnc/. /opt/digifly-web/session/
 COPY .devcontainer/entrypoint.sh /usr/local/bin/run-digifly
-RUN chmod 755 /usr/local/bin/run-digifly
+COPY .devcontainer/prepare-workspace.sh /usr/local/bin/digifly-prepare-workspace
+RUN chmod 755 /usr/local/bin/run-digifly /usr/local/bin/digifly-prepare-workspace
 USER digifly
 ENV DISPLAY=:99 QT_QPA_PLATFORM=xcb LIBGL_ALWAYS_SOFTWARE=1 PYTHONUNBUFFERED=1
 EXPOSE 6080

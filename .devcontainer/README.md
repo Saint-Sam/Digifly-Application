@@ -15,3 +15,22 @@ The container configures the Linux NEURON, Arbor and BMTK BioNet Python
 environment. Male CNS morphology, connectivity and any saved recording must
 be registered in the workspace separately. Bundled MANC resources are a
 different data release. GitHub Pages can link to the private forwarded URL.
+
+## Display and persistent data
+
+The browser desktop defaults to 1920 × 1080. The full-window link uses the
+whole browser tab. Set `DIGIFLY_DISPLAY_SIZE` in the container environment to
+choose a different virtual display size.
+
+The managed workspace resides in
+`/workspaces/Digifly-Application/.digifly-workstation`. Git ignores that folder.
+The home-directory workspace path remains available as a link, so existing
+profiles can use the same paths. The Codespace keeps the folder across
+rebuilds. Deleting the Codespace also deletes its workspace volume.
+
+For a Codespace created before this change, wait for downloads and app jobs to
+finish, pull the branch, then run `bash .devcontainer/prepare-workspace.sh backup`
+before rebuilding. The command compares the copy with the original and refuses
+to overwrite divergent destination files. Rebuild only after it reports a
+verified copy, that persistent storage is already active, or that the old
+workspace does not exist.
